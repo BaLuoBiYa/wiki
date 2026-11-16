@@ -3,7 +3,7 @@ tags: []
 leafwiki_id: SANgd0evR
 leafwiki_title: Tiny1B 热成像Linux驱动
 leafwiki_created_at: "2026-11-14T17:30:07.239989038Z"
-leafwiki_updated_at: "2026-11-15T02:18:17.252258012Z"
+leafwiki_updated_at: "2026-11-15T04:13:58.137995251Z"
 leafwiki_creator_id: yvQn85CDR
 leafwiki_last_author_id: yvQn85CDR
 ---
@@ -42,7 +42,7 @@ leafwiki_last_author_id: yvQn85CDR
 漫长等待终于到货，但是打开某鱼商家给的网盘，其中只有一个安卓驱动，一个win驱动，作为一个Linux小众哥，怎么能接受没有Linux驱动😡！VSCode ~~AI~~ 启动！ \
 幸运的是，Tiny1B本质上是一个标准的UVC设备，意味着我们最繁复的底层寄存器参数不需要我们来配置，连接电脑后，v4l2驱动已经可以识别到这个摄像头了，如果你尝试打开，你会发现
 
-![image.png](/assets/SANgd0evR/image-1.png)
+![截图 2026-11-15 09-51-50.png](/assets/SANgd0evR/jie-tu-2026-11-15-09-51-50.png)
 
 一坨绿色，相机发送的虽然被驱动认为是一个256×384彩色图像，但实际上是两幅 256×192 图像拼在一起，前一半是8bit的灰度图，后一半是Y16的原始温度，但是相机软件按照一个正常的彩色图来读，自然读出来不可名状之物。 \
 那么既然我们已经知道了数据的排列方式，我们的工作就很简单了，而且幸运的是，很多的热成像都用了类似的布局，已经有很多的现成项目可以参考，为了避免反复造轮子，本项目基于一个非常优秀的[ircam应用](https://github.com/jcalvinowens/ircam-viewer)(在这里非常感激Calvin Owens，Igor Scheller，RoboSchmied，Francisco Javier几位大佬的贡献)进行了针对Tiny1B的修改。
