@@ -7,7 +7,7 @@ tags:
 leafwiki_id: DJ1cRtCvR
 leafwiki_title: EthBridge工业网关
 leafwiki_created_at: "2026-10-19T14:12:57.001660752Z"
-leafwiki_updated_at: "2026-12-02T03:18:54.296546292Z"
+leafwiki_updated_at: "2026-12-03T06:50:24.532757174Z"
 leafwiki_creator_id: yvQn85CDR
 leafwiki_last_author_id: yvQn85CDR
 ---
@@ -18,6 +18,8 @@ leafwiki_last_author_id: yvQn85CDR
 - 还在吃 `slcan` 掉线后无法自动重连的大份吗？
 
 > **快来看看这套全栈开源解决方案！**
+
+![zheng-ti.heic](/assets/DJ1cRtCvR/zheng-ti.heic)
 
 ## 硬件特性：一块板子全搞定
 
