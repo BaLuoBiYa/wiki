@@ -83,18 +83,18 @@ $$
 
 | 空载输入功耗（24.00V / 0.051A，1.223W） | 满载输入功耗（24.00V / 4.121A，98.86W） | 电子负载输出（19.00V / 4.99A，94.94W） |
 | :---: | :---: | :---: |
-| ![kong-zai-gong-hao.jpg](/assets/RyDqjrRdg/6e4944b73353751e.webp) | ![man-zai-gong-hao.jpg](/assets/RyDqjrRdg/7c8988c776c3c7ea.webp) | ![dian-zi-fu-zai.jpg](/assets/RyDqjrRdg/70b31582ea329fa0.webp) |
+| ![kong-zai-gong-hao.jpg](https://wiki.qryy.fun/assets/RyDqjrRdg/6e4944b73353751e.webp) | ![man-zai-gong-hao.jpg](https://wiki.qryy.fun/assets/RyDqjrRdg/7c8988c776c3c7ea.webp) | ![dian-zi-fu-zai.jpg](https://wiki.qryy.fun/assets/RyDqjrRdg/70b31582ea329fa0.webp) |
 
 
 > 24 V 直流输入、可调输出 19.00 V / 5 A 恒流带负载（实测输出 **94.94 W**）时，整板输入 **98.86 W**（整机空载 **1.223 W**），含板载系统供电在内的整机效率约 **96.0%**，扣除静态功耗后 Buck 级转换效率约 **97.2%**。
 
 | 19V 空载纹波 | 19V 满载纹波 |
 | :---: | :---: |
-| ![空载](/assets/RyDqjrRdg/ea1cb6c162293c11.webp) | ![满载](/assets/RyDqjrRdg/fe9e6ae894e1d314.webp) |
+| ![空载](https://wiki.qryy.fun/assets/RyDqjrRdg/ea1cb6c162293c11.webp) | ![满载](https://wiki.qryy.fun/assets/RyDqjrRdg/fe9e6ae894e1d314.webp) |
 
 | 电源局部热成像（最高 65.66°C） | 满载 40 min 整板热成像（最高 69.47°C） |
 | :---: | :---: |
-| ![电源](/assets/RyDqjrRdg/3fb629c43bf4eff3.webp) | ![整体](/assets/RyDqjrRdg/a217c8141c098473.webp) |
+| ![电源](https://wiki.qryy.fun/assets/RyDqjrRdg/3fb629c43bf4eff3.webp) | ![整体](https://wiki.qryy.fun/assets/RyDqjrRdg/a217c8141c098473.webp) |
 
 ---
 
@@ -116,7 +116,7 @@ $$
 
 #### 2.2 实测表现
 
-![5v](/assets/RyDqjrRdg/6d699d9924a94e6f.webp)
+![5v](https://wiki.qryy.fun/assets/RyDqjrRdg/6d699d9924a94e6f.webp)
 
 ---
 
@@ -130,7 +130,7 @@ $$
 | `U10` | `CAT_3V3` | `LAN9252I/PT` (`U11`)、`M24C64` (`U12`) | 经磁珠 `L5`~`L8`（`BLM18PG121SN1D`）隔离出 `VDD33TXRX1/2`、数字 IO 及 1.2V 内核域 |
 | `U5` | `ETH_3V3` | `LAN8720A` (`U2`)、网口 `U1` 中心抽头 | 经磁珠 `L2`, `L3`（`BLM18PG121SN1D`）对 PHY 模拟电源与变压器抽头滤波 |
 
-![ldo纹波](/assets/RyDqjrRdg/96e02ee1a795e412.webp)
+![ldo纹波](https://wiki.qryy.fun/assets/RyDqjrRdg/96e02ee1a795e412.webp)
 
 ---
 
