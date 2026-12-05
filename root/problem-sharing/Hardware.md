@@ -3,7 +3,7 @@ tags: []
 leafwiki_id: 9E0PlsROg
 leafwiki_title: 硬件部分
 leafwiki_created_at: "2026-11-30T01:52:16.604895985Z"
-leafwiki_updated_at: "2026-11-30T02:34:10.339105719Z"
+leafwiki_updated_at: "2026-12-05T04:42:50.313842982Z"
 leafwiki_creator_id: yvQn85CDR
 leafwiki_last_author_id: yvQn85CDR
 ---
@@ -20,3 +20,6 @@ lan9252作为目前应用最广泛的Ethercat从站ESC,在网上的大部分资�
 不过虽然它不会响应任何外部探测，但实际上整个芯片已经被拉起，其Ethercat从站协议栈已经在运行了，我们只需要用电脑连接到其主端口（portA对应的，插上去后网口的link灯会亮）然后运行一个小[脚本](https://github.com/BaLuoBiYa/Ethernet_Adapter/blob/master/tools/ecat_eeprom.py)通过以太网主站烧录EEPROM即可
 
 ## 2.IC的一脚在哪里？
+
+
+
