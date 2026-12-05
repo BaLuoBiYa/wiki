@@ -19,7 +19,7 @@ leafwiki_last_author_id: yvQn85CDR
 
 > **快来看看这套全栈开源解决方案！**
 
-![zheng-ti.heic](/assets/DJ1cRtCvR/zheng-ti.heic)
+![zheng-ti.heic](/assets/DJ1cRtCvR/31b545891e5d9cdc.webp)
 
 ## 硬件特性：一块板子全搞定
 
