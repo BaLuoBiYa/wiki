@@ -3,15 +3,14 @@ tags: []
 leafwiki_id: _9MruJkdR
 leafwiki_title: Release
 leafwiki_created_at: "2026-12-10T04:33:04.922411822Z"
-leafwiki_updated_at: "2026-12-10T06:53:46.839516082Z"
+leafwiki_updated_at: "2026-12-10T11:55:09.132783354Z"
 leafwiki_creator_id: yvQn85CDR
 leafwiki_last_author_id: yvQn85CDR
 ---
 _更新日志_
- - 2026.12.10 发布初版[V0.1.0](#v0.1.0)
+ - 2026.12.10 发布初版[V0.1.0](https://wiki.qryy.fun/zh/finished/ethbridge/release#release-notes-v010)
 ---
 
-<a id="v0.1.0"></a>
 # Release Notes — v0.1.0
 
 发布日期：2026-12-10
