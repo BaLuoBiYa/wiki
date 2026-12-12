@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 215" width="760" height="215">
+  <style>
+    .wire {
+      stroke: #1f2328;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .fill-main {
+      fill: #1f2328;
+    }
+    .pin-text {
+      fill: #57606a;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .title {
+      fill: #1f2328;
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+    .subtitle {
+      fill: #57606a;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      text-anchor: middle;
+    }
+    .divider {
+      stroke: #d0d7de;
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+    }
+    @media (prefers-color-scheme: dark) {
+      .wire { stroke: #e6edf3; }
+      .fill-main { fill: #e6edf3; }
+      .pin-text { fill: #8b949e; }
+      .title { fill: #e6edf3; }
+      .subtitle { fill: #8b949e; }
+      .divider { stroke: #30363d; }
+    }
+  </style>
+
+  
+  <defs>
+    <g id="mos-base">
+      
+      <line class="wire" x1="40" y1="85" x2="73" y2="85" />
+      <line class="wire" x1="73" y1="55" x2="73" y2="115" />
+      <text class="pin-text" x="25" y="90">G</text>
+      
+      <polyline class="wire" points="83,60 120,60 120,28" />
+      <text class="pin-text" x="128" y="34">D</text>
+      
+      <polyline class="wire" points="83,110 120,110 120,142" />
+      <text class="pin-text" x="128" y="144">S</text>
+      
+      <polyline class="wire" points="83,85 120,85 120,110" />
+      <circle class="fill-main" cx="120" cy="110" r="3.2" />
+    </g>
+    
+    <g id="ch-enh">
+      <line class="wire" x1="83" y1="52" x2="83" y2="68" />
+      <line class="wire" x1="83" y1="77" x2="83" y2="93" />
+      <line class="wire" x1="83" y1="102" x2="83" y2="118" />
+    </g>
+    
+    <g id="ch-dep">
+      <line class="wire" x1="83" y1="52" x2="83" y2="118" />
+    </g>
+    
+    <polygon id="arrow-n" class="fill-main" points="94,85 106,80 106,90" />
+    
+    <polygon id="arrow-p" class="fill-main" points="109,85 97,80 97,90" />
+  </defs>
+
+  
+  <g transform="translate(0, 0)">
+    <use href="#mos-base" />
+    <use href="#ch-enh" />
+    <use href="#arrow-n" />
+    <text class="title" x="95" y="175">N 沟道增强型</text>
+    <text class="subtitle" x="95" y="195">N-Enhancement</text>
+  </g>
+
+  <line class="divider" x1="190" y1="25" x2="190" y2="195" />
+
+  
+  <g transform="translate(190, 0)">
+    <use href="#mos-base" />
+    <use href="#ch-enh" />
+    <use href="#arrow-p" />
+    <text class="title" x="95" y="175">P 沟道增强型</text>
+    <text class="subtitle" x="95" y="195">P-Enhancement</text>
+  </g>
+
+  <line class="divider" x1="380" y1="25" x2="380" y2="195" />
+
+  
+  <g transform="translate(380, 0)">
+    <use href="#mos-base" />
+    <use href="#ch-dep" />
+    <use href="#arrow-n" />
+    <text class="title" x="95" y="175">N 沟道耗尽型</text>
+    <text class="subtitle" x="95" y="195">N-Depletion</text>
+  </g>
+
+  <line class="divider" x1="570" y1="25" x2="570" y2="195" />
+
+  
+  <g transform="translate(570, 0)">
+    <use href="#mos-base" />
+    <use href="#ch-dep" />
+    <use href="#arrow-p" />
+    <text class="title" x="95" y="175">P 沟道耗尽型</text>
+    <text class="subtitle" x="95" y="195">P-Depletion</text>
+  </g>
+</svg>

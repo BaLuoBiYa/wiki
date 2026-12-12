@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340">
+  <style>
+    .wire { stroke: #1f2328; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-dim { stroke: #1f2328; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0.2; }
+    .fill-dim { fill: #1f2328; opacity: 0.2; }
+    .divider { stroke: #d0d7de; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .eq-box { fill: none; stroke: #d0d7de; stroke-width: 1.5; }
+    .title { fill: #1f2328; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .label { fill: #1f2328; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 600; }
+    .sub { fill: #57606a; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; }
+    .dim-text { fill: #57606a; opacity: 0.5; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 700; }
+
+    /* 暗色模式自适应 */
+    @media (prefers-color-scheme: dark) {
+      .wire { stroke: #e6edf3; }
+      .wire-dim { stroke: #e6edf3; opacity: 0.22; }
+      .fill-dim { fill: #e6edf3; opacity: 0.22; }
+      .divider { stroke: #30363d; }
+      .eq-box { stroke: #30363d; }
+      .title { fill: #e6edf3; }
+      .label { fill: #e6edf3; }
+      .sub { fill: #8b949e; }
+      .dim-text { fill: #8b949e; opacity: 0.5; }
+    }
+
+    /* 红=1(高)，蓝=0(低) */
+    .high-stroke { stroke: #ef4444; stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .low-stroke { stroke: #3b82f6; stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .high-fill { fill: #ef4444; }
+    .low-fill { fill: #3b82f6; }
+
+    /* 电流流动虚线 */
+    .flow-high {
+      stroke: #ef4444; stroke-width: 3.2; fill: none;
+      stroke-dasharray: 6 10; stroke-linecap: round;
+      animation: dash-flow 0.6s linear infinite;
+    }
+    .flow-low {
+      stroke: #3b82f6; stroke-width: 3.2; fill: none;
+      stroke-dasharray: 6 10; stroke-linecap: round;
+      animation: dash-flow 0.6s linear infinite;
+    }
+
+    /* 4秒循环：前2秒 IN=0/OUT=1，后2秒 IN=1/OUT=0 */
+    .p1 { animation: show-p1 4s infinite; }
+    .p2 { animation: show-p2 4s infinite; }
+
+    @keyframes dash-flow {
+      from { stroke-dashoffset: 16; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes show-p1 {
+      0%, 47% { opacity: 1; }
+      50%, 97% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes show-p2 {
+      0%, 47% { opacity: 0; }
+      50%, 97% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+
+  
+  <text class="title" x="130" y="34">逻辑符号（非门 NOT）</text>
+
+  
+  <polygon class="wire" points="100,142 100,198 152,170" />
+  <circle class="wire" cx="158" cy="170" r="6" />
+
+  
+  <g class="p1">
+    <line class="low-stroke" x1="60" y1="170" x2="100" y2="170" />
+    <line class="high-stroke" x1="164" y1="170" x2="204" y2="170" />
+    <rect class="low-fill" x="30" y="156" width="26" height="28" rx="6" />
+    <text class="mono" x="43" y="175" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <rect class="high-fill" x="208" y="156" width="26" height="28" rx="6" />
+    <text class="mono" x="221" y="175" fill="#fff" font-size="15" text-anchor="middle">1</text>
+    <text class="label" x="130" y="242" text-anchor="middle">输入 <tspan class="low-fill">0</tspan> → 输出 <tspan class="high-fill">1</tspan></text>
+    <text class="sub" x="130" y="264" text-anchor="middle">上管拉高（推）</text>
+  </g>
+
+  
+  <g class="p2">
+    <line class="high-stroke" x1="60" y1="170" x2="100" y2="170" />
+    <line class="low-stroke" x1="164" y1="170" x2="204" y2="170" />
+    <rect class="high-fill" x="30" y="156" width="26" height="28" rx="6" />
+    <text class="mono" x="43" y="175" fill="#fff" font-size="15" text-anchor="middle">1</text>
+    <rect class="low-fill" x="208" y="156" width="26" height="28" rx="6" />
+    <text class="mono" x="221" y="175" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <text class="label" x="130" y="242" text-anchor="middle">输入 <tspan class="high-fill">1</tspan> → 输出 <tspan class="low-fill">0</tspan></text>
+    <text class="sub" x="130" y="264" text-anchor="middle">下管拉低（挽）</text>
+  </g>
+
+  
+  <line class="divider" x1="265" y1="55" x2="265" y2="150" />
+  <line class="divider" x1="265" y1="190" x2="265" y2="295" />
+  <rect class="eq-box" x="242" y="154" width="46" height="32" rx="6" />
+  <text class="label" x="265" y="176" text-anchor="middle" font-size="16">≡</text>
+
+  
+  <text class="title" x="480" y="34">内部 CMOS 推挽结构</text>
+
+  
+  <circle class="high-stroke" cx="460" cy="64" r="4" />
+  <text class="label high-fill" x="460" y="54" text-anchor="middle" font-size="12">VDD (1)</text>
+
+  <line class="wire" x1="460" y1="255" x2="460" y2="286" />
+  <line class="wire" x1="446" y1="286" x2="474" y2="286" />
+  <line class="wire" x1="451" y1="292" x2="469" y2="292" />
+  <line class="wire" x1="456" y1="298" x2="464" y2="298" />
+  <text class="label low-fill" x="460" y="317" text-anchor="middle" font-size="12">GND (0)</text>
+
+  
+  <line class="wire-dim" x1="460" y1="68" x2="460" y2="255" />
+  <line class="wire-dim" x1="460" y1="175" x2="570" y2="175" />
+
+  
+  <g class="p1">
+    
+    <polyline class="low-stroke" points="332,175 375,175 375,120 420,120" />
+    <polyline class="low-stroke" points="375,175 375,230 420,230" />
+    <circle class="low-fill" cx="375" cy="175" r="3.5" />
+    <rect class="low-fill" x="302" y="161" width="26" height="28" rx="6" />
+    <text class="mono" x="315" y="180" fill="#fff" font-size="15" text-anchor="middle">0</text>
+
+    
+    <line class="wire" x1="420" y1="92" x2="420" y2="148" />
+    <line class="high-stroke" x1="430" y1="89" x2="430" y2="103" />
+    <line class="high-stroke" x1="430" y1="113" x2="430" y2="127" />
+    <line class="high-stroke" x1="430" y1="137" x2="430" y2="151" />
+    <line class="high-stroke" x1="430" y1="95" x2="460" y2="95" />
+    <line class="high-stroke" x1="430" y1="145" x2="460" y2="145" />
+    <polyline class="high-stroke" points="430,120 460,120 460,95" />
+    <circle class="high-fill" cx="460" cy="95" r="3.2" />
+    <polygon class="high-fill" points="453,120 441,115 441,125" />
+
+    
+    <line class="wire-dim" x1="420" y1="202" x2="420" y2="258" />
+    <line class="wire-dim" x1="430" y1="199" x2="430" y2="213" />
+    <line class="wire-dim" x1="430" y1="223" x2="430" y2="237" />
+    <line class="wire-dim" x1="430" y1="247" x2="430" y2="261" />
+    <line class="wire-dim" x1="430" y1="205" x2="460" y2="205" />
+    <line class="wire-dim" x1="430" y1="255" x2="460" y2="255" />
+    <polyline class="wire-dim" points="430,230 460,230 460,255" />
+    <circle class="fill-dim" cx="460" cy="255" r="3.2" />
+    <polygon class="fill-dim" points="437,230 449,225 449,235" />
+
+    
+    <path class="flow-high" d="M 460,68 L 460,175 L 570,175" />
+    <circle class="high-fill" cx="460" cy="175" r="4" />
+
+    
+    <rect class="high-fill" x="576" y="161" width="26" height="28" rx="6" />
+    <text class="mono" x="589" y="180" fill="#fff" font-size="15" text-anchor="middle">1</text>
+
+    
+    <text class="label high-fill" x="485" y="116">PMOS 导通</text>
+    <text class="sub" x="485" y="134">VDD 推高输出</text>
+    <text class="dim-text" x="485" y="226" font-size="13" font-weight="600">NMOS 截止</text>
+    <text class="dim-text" x="485" y="244" font-size="12">断开接地通路</text>
+  </g>
+
+  
+  <g class="p2">
+    
+    <polyline class="high-stroke" points="332,175 375,175 375,120 420,120" />
+    <polyline class="high-stroke" points="375,175 375,230 420,230" />
+    <circle class="high-fill" cx="375" cy="175" r="3.5" />
+    <rect class="high-fill" x="302" y="161" width="26" height="28" rx="6" />
+    <text class="mono" x="315" y="180" fill="#fff" font-size="15" text-anchor="middle">1</text>
+
+    
+    <line class="wire-dim" x1="420" y1="92" x2="420" y2="148" />
+    <line class="wire-dim" x1="430" y1="89" x2="430" y2="103" />
+    <line class="wire-dim" x1="430" y1="113" x2="430" y2="127" />
+    <line class="wire-dim" x1="430" y1="137" x2="430" y2="151" />
+    <line class="wire-dim" x1="430" y1="95" x2="460" y2="95" />
+    <line class="wire-dim" x1="430" y1="145" x2="460" y2="145" />
+    <polyline class="wire-dim" points="430,120 460,120 460,95" />
+    <circle class="fill-dim" cx="460" cy="95" r="3.2" />
+    <polygon class="fill-dim" points="453,120 441,115 441,125" />
+
+    
+    <line class="wire" x1="420" y1="202" x2="420" y2="258" />
+    <line class="low-stroke" x1="430" y1="199" x2="430" y2="213" />
+    <line class="low-stroke" x1="430" y1="223" x2="430" y2="237" />
+    <line class="low-stroke" x1="430" y1="247" x2="430" y2="261" />
+    <line class="low-stroke" x1="430" y1="205" x2="460" y2="205" />
+    <line class="low-stroke" x1="430" y1="255" x2="460" y2="255" />
+    <polyline class="low-stroke" points="430,230 460,230 460,255" />
+    <circle class="low-fill" cx="460" cy="255" r="3.2" />
+    <polygon class="low-fill" points="437,230 449,225 449,235" />
+
+    
+    <path class="flow-low" d="M 570,175 L 460,175 L 460,284" />
+    <circle class="low-fill" cx="460" cy="175" r="4" />
+
+    
+    <rect class="low-fill" x="576" y="161" width="26" height="28" rx="6" />
+    <text class="mono" x="589" y="180" fill="#fff" font-size="15" text-anchor="middle">0</text>
+
+    
+    <text class="dim-text" x="485" y="116" font-size="13" font-weight="600">PMOS 截止</text>
+    <text class="dim-text" x="485" y="134" font-size="12">断开电源通路</text>
+    <text class="label low-fill" x="485" y="226">NMOS 导通</text>
+    <text class="sub" x="485" y="244">拉低至 GND</text>
+  </g>
+
+  
+  <text class="sub mono" x="43" y="148" text-anchor="middle">IN</text>
+  <text class="sub mono" x="221" y="148" text-anchor="middle">OUT</text>
+  <text class="sub mono" x="315" y="153" text-anchor="middle">IN</text>
+  <text class="sub mono" x="589" y="153" text-anchor="middle">OUT</text>
+</svg>
