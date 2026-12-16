@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 310" width="740" height="310">
+  <style>
+    .wire { stroke: #1f2328; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .divider { stroke: #d0d7de; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .eq-box { fill: none; stroke: #d0d7de; stroke-width: 1.5; }
+    .title { fill: #1f2328; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .label { fill: #1f2328; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 600; }
+    .sub { fill: #57606a; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      .wire { stroke: #e6edf3; }
+      .divider, .eq-box { stroke: #30363d; }
+      .title, .label { fill: #e6edf3; }
+      .sub { fill: #8b949e; }
+    }
+    .h-s { stroke: #ef4444; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .l-s { stroke: #3b82f6; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .h-f { fill: #ef4444; }
+    .l-f { fill: #3b82f6; }
+    .s1 { animation: a1 8s infinite; } .s2 { animation: a2 8s infinite; }
+    .s3 { animation: a3 8s infinite; } .s4 { animation: a4 8s infinite; }
+    @keyframes a1 { 0%,23%{opacity:1} 25%,98%{opacity:0} 100%{opacity:1} }
+    @keyframes a2 { 0%,23%{opacity:0} 25%,48%{opacity:1} 50%,100%{opacity:0} }
+    @keyframes a3 { 0%,48%{opacity:0} 50%,73%{opacity:1} 75%,100%{opacity:0} }
+    @keyframes a4 { 0%,73%{opacity:0} 75%,98%{opacity:1} 100%{opacity:0} }
+  </style>
+  <defs>
+    <g id="nand" class="wire">
+      <path d="M 0,-20 L 20,-20 A 20,20 0 0,1 20,20 L 0,20 Z" />
+      <circle cx="45" cy="0" r="5" />
+    </g>
+  </defs>
+
+  
+  <text class="title" x="125" y="34">逻辑符号（与门 AND）</text>
+  <path class="wire" d="M 92,115 L 122,115 A 35,35 0 0,1 122,185 L 92,185 Z" />
+  <text class="sub mono" x="14" y="137" text-anchor="middle">A</text>
+  <text class="sub mono" x="14" y="173" text-anchor="middle">B</text>
+  <text class="sub mono" x="215" y="128" text-anchor="middle">OUT</text>
+
+  
+  <line class="divider" x1="265" y1="50" x2="265" y2="130" />
+  <line class="divider" x1="265" y1="170" x2="265" y2="275" />
+  <rect class="eq-box" x="242" y="134" width="46" height="32" rx="6" />
+  <text class="label" x="265" y="156" text-anchor="middle" font-size="16">≡</text>
+
+  
+  <text class="title" x="505" y="34">用 NAND 构造（2 个与非门）</text>
+  <use href="#nand" transform="translate(410, 150)" />
+  <use href="#nand" transform="translate(540, 150)" />
+  <text class="sub mono" x="308" y="88" text-anchor="middle">A</text>
+  <text class="sub mono" x="308" y="220" text-anchor="middle">B</text>
+  <text class="sub mono" x="698" y="128" text-anchor="middle">OUT</text>
+
+  
+  <g class="s1">
+    <line class="l-s" x1="52" y1="132" x2="92" y2="132" /><line class="l-s" x1="52" y1="168" x2="92" y2="168" /><line class="l-s" x1="157" y1="150" x2="198" y2="150" />
+    <rect class="l-f" x="24" y="118" width="26" height="28" rx="6" /><text class="mono" x="37" y="137" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <rect class="l-f" x="24" y="154" width="26" height="28" rx="6" /><text class="mono" x="37" y="173" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <rect class="l-f" x="202" y="136" width="26" height="28" rx="6" /><text class="mono" x="215" y="155" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <text class="label" x="125" y="238" text-anchor="middle">A=<tspan class="l-f">0</tspan>, B=<tspan class="l-f">0</tspan> → 输出 <tspan class="l-f">0</tspan></text>
+    <text class="sub" x="125" y="260" text-anchor="middle">全 1 才出 1，否则出 0</text>
+    
+    <polyline class="l-s" points="321,110 370,110 370,140 410,140" /><polyline class="l-s" points="321,190 370,190 370,160 410,160" />
+    <polyline class="h-s" points="460,150 510,150 510,140 540,140" /><polyline class="h-s" points="510,150 510,160 540,160" /><circle class="h-f" cx="510" cy="150" r="3.2" />
+    <line class="l-s" x1="590" y1="150" x2="680" y2="150" />
+    <rect class="l-f" x="295" y="96" width="26" height="28" rx="6" /><text class="mono" x="308" y="115" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <rect class="l-f" x="295" y="176" width="26" height="28" rx="6" /><text class="mono" x="308" y="195" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <rect class="l-f" x="685" y="136" width="26" height="28" rx="6" /><text class="mono" x="698" y="155" fill="#fff" font-size="15" text-anchor="middle">0</text>
+  </g>
+
+  
+  <g class="s2">
+    <line class="l-s" x1="52" y1="132" x2="92" y2="132" /><line class="h-s" x1="52" y1="168" x2="92" y2="168" /><line class="l-s" x1="157" y1="150" x2="198" y2="150" />
+    <rect class="l-f" x="24" y="118" width="26" height="28" rx="6" /><text class="mono" x="37" y="137" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <rect class="h-f" x="24" y="154" width="26" height="28" rx="6" /><text class="mono" x="37" y="173" fill="#fff" font-size="15" text-anchor="middle">1</text>
+    <rect class="l-f" x="202" y="136" width="26" height="28" rx="6" /><text class="mono" x="215" y="155" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <text class="label" x="125" y="238" text-anchor="middle">A=<tspan class="l-f">0</tspan>, B=<tspan class="h-f">1</tspan> → 输出 <tspan class="l-f">0</tspan></text>
+    <text class="sub" x="125" y="260" text-anchor="middle">全 1 才出 1，否则出 0</text>
+    
+    <polyline class="l-s" points="321,110 370,110 370,140 410,140" /><polyline class="h-s" points="321,190 370,190 370,160 410,160" />
+    <polyline class="h-s" points="460,150 510,150 510,140 540,140" /><polyline class="h-s" points="510,150 510,160 540,160" /><circle class="h-f" cx="510" cy="150" r="3.2" />
+    <line class="l-s" x1="590" y1="150" x2="680" y2="150" />
+    <rect class="l-f" x="295" y="96" width="26" height="28" rx="6" /><text class="mono" x="308" y="115" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <rect class="h-f" x="295" y="176" width="26" height="28" rx="6" /><text class="mono" x="308" y="195" fill="#fff" font-size="15" text-anchor="middle">1</text>
+    <rect class="l-f" x="685" y="136" width="26" height="28" rx="6" /><text class="mono" x="698" y="155" fill="#fff" font-size="15" text-anchor="middle">0</text>
+  </g>
+
+  
+  <g class="s3">
+    <line class="h-s" x1="52" y1="132" x2="92" y2="132" /><line class="l-s" x1="52" y1="168" x2="92" y2="168" /><line class="l-s" x1="157" y1="150" x2="198" y2="150" />
+    <rect class="h-f" x="24" y="118" width="26" height="28" rx="6" /><text class="mono" x="37" y="137" fill="#fff" font-size="15" text-anchor="middle">1</text>
+    <rect class="l-f" x="24" y="154" width="26" height="28" rx="6" /><text class="mono" x="37" y="173" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <rect class="l-f" x="202" y="136" width="26" height="28" rx="6" /><text class="mono" x="215" y="155" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <text class="label" x="125" y="238" text-anchor="middle">A=<tspan class="h-f">1</tspan>, B=<tspan class="l-f">0</tspan> → 输出 <tspan class="l-f">0</tspan></text>
+    <text class="sub" x="125" y="260" text-anchor="middle">全 1 才出 1，否则出 0</text>
+    
+    <polyline class="h-s" points="321,110 370,110 370,140 410,140" /><polyline class="l-s" points="321,190 370,190 370,160 410,160" />
+    <polyline class="h-s" points="460,150 510,150 510,140 540,140" /><polyline class="h-s" points="510,150 510,160 540,160" /><circle class="h-f" cx="510" cy="150" r="3.2" />
+    <line class="l-s" x1="590" y1="150" x2="680" y2="150" />
+    <rect class="h-f" x="295" y="96" width="26" height="28" rx="6" /><text class="mono" x="308" y="115" fill="#fff" font-size="15" text-anchor="middle">1</text>
+    <rect class="l-f" x="295" y="176" width="26" height="28" rx="6" /><text class="mono" x="308" y="195" fill="#fff" font-size="15" text-anchor="middle">0</text>
+    <rect class="l-f" x="685" y="136" width="26" height="28" rx="6" /><text class="mono" x="698" y="155" fill="#fff" font-size="15" text-anchor="middle">0</text>
+  </g>
+
+  
+  <g class="s4">
+    <line class="h-s" x1="52" y1="132" x2="92" y2="132" /><line class="h-s" x1="52" y1="168" x2="92" y2="168" /><line class="h-s" x1="157" y1="150" x2="198" y2="150" />
+    <rect class="h-f" x="24" y="118" width="26" height="28" rx="6" /><text class="mono" x="37" y="137" fill="#fff" font-size="15" text-anchor="middle">1</text>
+    <rect class="h-f" x="24" y="154" width="26" height="28" rx="6" /><text class="mono" x="37" y="173" fill="#fff" font-size="15" text-anchor="middle">1</text>
+    <rect class="h-f" x="202" y="136" width="26" height="28" rx="6" /><text class="mono" x="215" y="155" fill="#fff" font-size="15" text-anchor="middle">1</text>
+    <text class="label" x="125" y="238" text-anchor="middle">A=<tspan class="h-f">1</tspan>, B=<tspan class="h-f">1</tspan> → 输出 <tspan class="h-f">1</tspan></text>
+    <text class="sub" x="125" y="260" text-anchor="middle">两路均为 1，输出 1</text>
+    
+    <polyline class="h-s" points="321,110 370,110 370,140 410,140" /><polyline class="h-s" points="321,190 370,190 370,160 410,160" />
+    <polyline class="l-s" points="460,150 510,150 510,140 540,140" /><polyline class="l-s" points="510,150 510,160 540,160" /><circle class="l-f" cx="510" cy="150" r="3.2" />
+    <line class="h-s" x1="590" y1="150" x2="680" y2="150" />
+    <rect class="h-f" x="295" y="96" width="26" height="28" rx="6" /><text class="mono" x="308" y="115" fill="#fff" font-size="15" text-anchor="middle">1</text>
+    <rect class="h-f" x="295" y="176" width="26" height="28" rx="6" /><text class="mono" x="308" y="195" fill="#fff" font-size="15" text-anchor="middle">1</text>
+    <rect class="h-f" x="685" y="136" width="26" height="28" rx="6" /><text class="mono" x="698" y="155" fill="#fff" font-size="15" text-anchor="middle">1</text>
+  </g>
+</svg>
