@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 280" width="740" height="280">
+  <style>
+    .wire { stroke: #1f2328; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .divider { stroke: #d0d7de; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .eq-box { fill: none; stroke: #d0d7de; stroke-width: 1.5; }
+    .title { fill: #1f2328; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .label { fill: #1f2328; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 600; }
+    .sub { fill: #57606a; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      .wire { stroke: #e6edf3; }
+      .divider, .eq-box { stroke: #30363d; }
+      .title, .label { fill: #e6edf3; }
+      .sub { fill: #8b949e; }
+    }
+    .h-s { stroke: #ef4444; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .l-s { stroke: #3b82f6; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .h-f { fill: #ef4444; }
+    .l-f { fill: #3b82f6; }
+    .pulse { fill: none; stroke: #ffffff; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 8 28; opacity: 0.75; animation: flow 1.6s linear infinite; }
+    @keyframes flow {
+      from { stroke-dashoffset: 36; }
+      to   { stroke-dashoffset: 0; }
+    }
+  </style>
+  <defs>
+    <g id="not" class="wire">
+      <polygon points="0,-24 0,24 44,0" />
+      <circle cx="50" cy="0" r="6" />
+    </g>
+  </defs>
+
+  <line class="divider" x1="370" y1="50" x2="370" y2="126" />
+  <line class="divider" x1="370" y1="164" x2="370" y2="255" />
+  <rect class="eq-box" x="336" y="129" width="68" height="32" rx="6" />
+  <text class="label" x="370" y="150" text-anchor="middle">双稳态</text>
+
+  <g>
+    <text class="title" x="180" y="34">稳定状态 1（左 1 右 0）</text>
+    <use href="#not" transform="translate(152, 100)" />
+    <use href="#not" transform="translate(208, 195) scale(-1, 1)" />
+
+    <polyline class="h-s" points="152,195 102,195 102,100 152,100" />
+    <polyline class="pulse" points="152,195 102,195 102,100 152,100" />
+    <line class="h-s" x1="78" y1="147.5" x2="102" y2="147.5" />
+    <circle class="h-f" cx="102" cy="147.5" r="3.2" />
+    <rect class="h-f" x="52" y="133.5" width="26" height="28" rx="6" />
+    <text class="mono" x="65" y="152.5" fill="#fff" font-size="15" text-anchor="middle">1</text>
+
+    <polyline class="l-s" points="208,100 258,100 258,195 208,195" />
+    <polyline class="pulse" points="208,100 258,100 258,195 208,195" />
+    <line class="l-s" x1="258" y1="147.5" x2="282" y2="147.5" />
+    <circle class="l-f" cx="258" cy="147.5" r="3.2" />
+    <rect class="l-f" x="282" y="133.5" width="26" height="28" rx="6" />
+    <text class="mono" x="295" y="152.5" fill="#fff" font-size="15" text-anchor="middle">0</text>
+
+    <text class="sub" x="180" y="250" text-anchor="middle">1 → 0 → 1，互相维持</text>
+  </g>
+
+  <g transform="translate(380, 0)">
+    <text class="title" x="180" y="34">稳定状态 2（左 0 右 1）</text>
+    <use href="#not" transform="translate(152, 100)" />
+    <use href="#not" transform="translate(208, 195) scale(-1, 1)" />
+
+    <polyline class="l-s" points="152,195 102,195 102,100 152,100" />
+    <polyline class="pulse" points="152,195 102,195 102,100 152,100" />
+    <line class="l-s" x1="78" y1="147.5" x2="102" y2="147.5" />
+    <circle class="l-f" cx="102" cy="147.5" r="3.2" />
+    <rect class="l-f" x="52" y="133.5" width="26" height="28" rx="6" />
+    <text class="mono" x="65" y="152.5" fill="#fff" font-size="15" text-anchor="middle">0</text>
+
+    <polyline class="h-s" points="208,100 258,100 258,195 208,195" />
+    <polyline class="pulse" points="208,100 258,100 258,195 208,195" />
+    <line class="h-s" x1="258" y1="147.5" x2="282" y2="147.5" />
+    <circle class="h-f" cx="258" cy="147.5" r="3.2" />
+    <rect class="h-f" x="282" y="133.5" width="26" height="28" rx="6" />
+    <text class="mono" x="295" y="152.5" fill="#fff" font-size="15" text-anchor="middle">1</text>
+
+    <text class="sub" x="180" y="250" text-anchor="middle">0 → 1 → 0，互相维持</text>
+  </g>
+</svg>

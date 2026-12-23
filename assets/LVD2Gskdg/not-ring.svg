@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+  <style>
+    .wire { stroke: #1f2328; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .stub { stroke: #57606a; stroke-width: 2; }
+    @media (prefers-color-scheme: dark) {
+      .wire { stroke: #e6edf3; }
+      .stub { stroke: #8b949e; }
+    }
+    .base { stroke: #3b82f6; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wave { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 544 560; }
+
+    /* 闭环路径总长 544：上升沿（红-&gt;粉-&gt;紫-&gt;靛-&gt;蓝），无负延迟避免接缝 */
+    .r1 { stroke: #6366f1; animation: rise1 3.6s linear infinite; }
+    .r2 { stroke: #9333ea; animation: rise2 3.6s linear infinite; }
+    .r3 { stroke: #ec4899; animation: rise3 3.6s linear infinite; }
+    .r4 { stroke: #ef4444; animation: rise4 3.6s linear infinite; }
+
+    /* 下降沿叠在最顶层（蓝-&gt;靛-&gt;紫-&gt;粉-&gt;红），保证两个方向都是平滑渐变 */
+    .b1 { stroke: #ec4899; animation: fall1 3.6s linear infinite; }
+    .b2 { stroke: #9333ea; animation: fall2 3.6s linear infinite; }
+    .b3 { stroke: #6366f1; animation: fall3 3.6s linear infinite; }
+    .b4 { stroke: #3b82f6; animation: fall4 3.6s linear infinite; }
+
+    @keyframes rise1 { 0% { stroke-dashoffset: 548; } 44% { stroke-dashoffset: 0; } 99.6% { stroke-dashoffset: 0; } 99.7%, 100% { stroke-dashoffset: 548; } }
+    @keyframes rise2 { 0%, 2% { stroke-dashoffset: 548; } 46% { stroke-dashoffset: 0; } 99.6% { stroke-dashoffset: 0; } 99.7%, 100% { stroke-dashoffset: 548; } }
+    @keyframes rise3 { 0%, 4% { stroke-dashoffset: 548; } 48% { stroke-dashoffset: 0; } 99.6% { stroke-dashoffset: 0; } 99.7%, 100% { stroke-dashoffset: 548; } }
+    @keyframes rise4 { 0%, 6% { stroke-dashoffset: 548; } 50% { stroke-dashoffset: 0; } 99.6% { stroke-dashoffset: 0; } 99.7%, 100% { stroke-dashoffset: 548; } }
+
+    @keyframes fall1 { 0%, 50% { stroke-dashoffset: 548; } 94% { stroke-dashoffset: 0; } 99.9% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 548; } }
+    @keyframes fall2 { 0%, 52% { stroke-dashoffset: 548; } 96% { stroke-dashoffset: 0; } 99.9% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 548; } }
+    @keyframes fall3 { 0%, 54% { stroke-dashoffset: 548; } 98% { stroke-dashoffset: 0; } 99.9% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 548; } }
+    @keyframes fall4 { 0%, 56% { stroke-dashoffset: 548; } 99.5% { stroke-dashoffset: 0; } 99.9% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 548; } }
+
+    /* 监测点随波前到达时刻同步变色（右点距起点 77/544，左点距起点 467/544） */
+    .node-out { animation: flip-out 3.6s linear infinite; }
+    .node-in  { animation: flip-in  3.6s linear infinite; }
+    @keyframes flip-out {
+      0%, 6%    { fill: #3b82f6; }
+      12%, 56%  { fill: #ef4444; }
+      62%, 100% { fill: #3b82f6; }
+    }
+    @keyframes flip-in {
+      0%, 38%   { fill: #3b82f6; }
+      44%, 88%  { fill: #ef4444; }
+      94%, 100% { fill: #3b82f6; }
+    }
+  </style>
+  <defs>
+    <g id="not" class="wire">
+      <polygon points="0,-24 0,24 44,0" />
+      <circle cx="50" cy="0" r="6" />
+    </g>
+    <path id="loop" d="M 308,85 L 385,85 L 385,175 L 175,175 L 175,85 L 252,85" />
+  </defs>
+
+  <use href="#loop" class="base" />
+  <use href="#loop" class="wave r1" />
+  <use href="#loop" class="wave r2" />
+  <use href="#loop" class="wave r3" />
+  <use href="#loop" class="wave r4" />
+  <use href="#loop" class="wave b1" />
+  <use href="#loop" class="wave b2" />
+  <use href="#loop" class="wave b3" />
+  <use href="#loop" class="wave b4" />
+
+  <use href="#not" transform="translate(252, 85)" />
+
+  <line class="stub" x1="142" y1="85" x2="175" y2="85" />
+  <circle class="node-in" cx="175" cy="85" r="3.2" />
+  <rect class="node-in" x="116" y="71" width="26" height="28" rx="6" />
+
+  <line class="stub" x1="385" y1="85" x2="418" y2="85" />
+  <circle class="node-out" cx="385" cy="85" r="3.2" />
+  <rect class="node-out" x="418" y="71" width="26" height="28" rx="6" />
+</svg>
