@@ -3,7 +3,7 @@ tags: []
 leafwiki_id: _9MruJkdR
 leafwiki_title: Release
 leafwiki_created_at: "2026-12-10T04:33:04.922411822Z"
-leafwiki_updated_at: "2026-12-14T12:45:09.624918214Z"
+leafwiki_updated_at: "2026-12-25T02:54:48.021526931Z"
 leafwiki_creator_id: yvQn85CDR
 leafwiki_last_author_id: yvQn85CDR
 ---
@@ -53,7 +53,7 @@ _更新日志_
 
 | 文件 | 说明 | 下载 |
 | :---: | :---: | :---: |
-| Linux驱动 `.deb` | 上位机一键安装包，适用于 Debian / Ubuntu | [amd64](https://wiki.qryy.fun/assets/_9MruJkdR/ethbridge-dkms-0-2-0-amd64.deb)/[arm64](https://wiki.qryy.fun/assets/_9MruJkdR/ethbridge-dkms-0-2-0-arm64.deb) |
+| Linux驱动 `.deb` | 上位机一键安装包，适用于 Debian / Ubuntu | [amd64](https://wiki.qryy.fun/assets/_9MruJkdR/ethbridge-dkms_0-2-0-amd64.deb)/[arm64](https://wiki.qryy.fun/assets/_9MruJkdR/ethbridge-dkms_0-2-0-arm64.deb) |
 | 下位机固件 `.bin` | STM32H563 独立模式固件 | [bin](https://wiki.qryy.fun/assets/_9MruJkdR/ethbridge-firmware-v0-2-0-standalone.bin) |
 | `SHA256SUMS` | 发布产物校验和 | [v0.1.0-SHA256SUMS](https://wiki.qryy.fun/assets/_9MruJkdR/v0-2.0-SHA256SUMS) |
 
